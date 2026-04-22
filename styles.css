@@ -1,0 +1,266 @@
+/* Resonance — identidade visual.
+   Layout/grid/spacing vêm do Squeleton. */
+
+:root {
+  --bg: #07060a;
+  --surface: rgba(18, 16, 26, .72);
+  --surface-elev: rgba(30, 26, 44, .85);
+  --line: rgba(255, 255, 255, .08);
+  --ink: #f5f3ff;
+  --muted: rgba(245, 243, 255, .6);
+  --accent: #c4a9ff;
+  --accent-hot: #ff7a9a;
+  --accent-cold: #5fe4ff;
+}
+
+* { border-color: var(--line); }
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+}
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.4;
+  margin: 0;
+}
+.mono { font-family: 'JetBrains Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+
+/* Canvas stage */
+#stage {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  display: block;
+  background: radial-gradient(ellipse at 50% 40%, #1a1428 0%, #07060a 70%);
+  z-index: 0;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 500;
+  font-size: 14px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform .15s, background .2s, border-color .2s;
+  color: inherit;
+  background: transparent;
+}
+.btn-primary { background: var(--ink); color: #0a0811; }
+.btn-primary:hover { background: var(--accent); transform: translateY(-1px); }
+.btn-ghost { border-color: var(--line); color: var(--ink); }
+.btn-ghost:hover { border-color: var(--accent); background: rgba(196, 169, 255, .08); }
+
+.icon-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(12px);
+  transition: border-color .2s, background .2s, transform .15s;
+}
+.icon-btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+
+/* Topbar */
+.topbar {
+  pointer-events: none;
+}
+.topbar > * { pointer-events: auto; }
+.brand {
+  background: var(--surface);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--line);
+  padding: 10px 14px;
+  border-radius: 999px;
+  color: var(--ink);
+}
+.brand-pulse {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 12px var(--accent);
+  animation: brandPulse 2s ease-in-out infinite;
+}
+@keyframes brandPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: .4; transform: scale(.8); }
+}
+
+.hud {
+  background: var(--surface);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 18px;
+  color: var(--ink);
+}
+.hud-cell { min-width: 48px; }
+.hud-label { line-height: 1; margin-bottom: 4px; }
+.hud-value { line-height: 1; }
+.hud-bar {
+  width: 60px;
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(255,255,255,.1);
+  overflow: hidden;
+  margin-top: 6px;
+}
+.hud-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent-cold), var(--accent), var(--accent-hot));
+  transition: width .08s linear;
+}
+
+/* Empty state */
+.empty {
+  z-index: 10;
+  color: var(--ink);
+  width: min(90vw, 520px);
+  pointer-events: auto;
+}
+.empty h1 {
+  background: linear-gradient(135deg, var(--accent-cold), var(--accent), var(--accent-hot));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+.empty.hidden { display: none; }
+
+/* Transport */
+.transport {
+  z-index: 20;
+  background: var(--surface);
+  backdrop-filter: blur(16px);
+  border-top: 1px solid var(--line);
+  color: var(--ink);
+}
+.track-info { min-width: 0; }
+.track-title { line-height: 1.2; margin-bottom: 2px; }
+.truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Progress bar */
+.progress {
+  position: relative;
+  height: 6px;
+  background: rgba(255,255,255,.08);
+  border-radius: 3px;
+  cursor: pointer;
+  min-width: 120px;
+}
+.progress-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent-cold), var(--accent));
+  border-radius: 3px;
+  transition: width .08s linear;
+}
+.progress-thumb {
+  position: absolute;
+  top: 50%;
+  left: 0%;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--ink);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  box-shadow: 0 0 0 4px rgba(196, 169, 255, .2);
+}
+
+/* Mode tabs */
+.mode-btn {
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all .2s;
+  letter-spacing: .02em;
+}
+.mode-btn:hover { color: var(--ink); border-color: var(--accent); }
+.mode-btn.active {
+  background: var(--accent);
+  color: #0a0811;
+  border-color: var(--accent);
+}
+
+/* Drag overlay */
+body.dragging::before {
+  content: 'solte para carregar';
+  position: fixed;
+  inset: 24px;
+  z-index: 1000;
+  border: 2px dashed var(--accent);
+  border-radius: 16px;
+  background: rgba(196, 169, 255, .08);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: .2em;
+  pointer-events: none;
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: 90px;
+  left: 50%;
+  transform: translate(-50%, 20px);
+  background: var(--surface-elev);
+  color: var(--ink);
+  padding: 12px 20px;
+  border-radius: 999px;
+  font-size: 14px;
+  border: 1px solid var(--line);
+  backdrop-filter: blur(12px);
+  z-index: 100;
+  opacity: 0;
+  transition: opacity .25s, transform .25s;
+  pointer-events: none;
+}
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* Mobile */
+@media (max-width: 720px) {
+  .topbar { padding: 10px; }
+  .modes { order: 1; overflow-x: auto; max-width: 100%; }
+  .sources { order: 2; }
+  .progress { order: 3; }
+  .transport { padding: 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; }
+}

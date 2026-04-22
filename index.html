@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Visualizador de áudio reativo em tempo real — FFT, detecção de BPM e quatro modos visuais em canvas." />
+  <title>Resonance · Audio-reactive visuals</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="https://cdn.squeleton.dev/squeleton.v4.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <canvas id="stage" aria-hidden="true"></canvas>
+
+  <!-- Top bar: logo + BPM + mode indicator -->
+  <header class="topbar ps-fixed top-0 left-0 right-0 z-index-111 p-20-all">
+    <div class="d-flex f-items-center f-justify-between f-gap-20">
+      <div class="brand d-flex f-items-center f-gap-10">
+        <span class="brand-pulse"></span>
+        <span class="fw-600 fs-6 ls-2 text-uppercase">Resonance</span>
+      </div>
+
+      <div class="hud d-flex f-items-center f-gap-20 xs-d-none">
+        <div class="hud-cell">
+          <div class="hud-label fs-2 opacity-6 text-uppercase ls-2">BPM</div>
+          <div class="hud-value fs-8 mono" id="bpmValue">—</div>
+        </div>
+        <div class="hud-cell">
+          <div class="hud-label fs-2 opacity-6 text-uppercase ls-2">Bass</div>
+          <div class="hud-bar"><div class="hud-bar-fill" id="bassBar"></div></div>
+        </div>
+        <div class="hud-cell">
+          <div class="hud-label fs-2 opacity-6 text-uppercase ls-2">Mid</div>
+          <div class="hud-bar"><div class="hud-bar-fill" id="midBar"></div></div>
+        </div>
+        <div class="hud-cell">
+          <div class="hud-label fs-2 opacity-6 text-uppercase ls-2">High</div>
+          <div class="hud-bar"><div class="hud-bar-fill" id="highBar"></div></div>
+        </div>
+      </div>
+
+      <button id="fullscreenBtn" class="icon-btn" aria-label="Fullscreen" title="F">⛶</button>
+    </div>
+  </header>
+
+  <!-- Empty state -->
+  <div id="empty" class="empty ps-fixed absolute-xy text-center p-30-all">
+    <h1 class="fs-16 md-fs-15 xs-fs-13 fw-600 ls-minus-2 m-10-b">resonance</h1>
+    <p class="fs-7 opacity-6 m-30-b">Carregue uma faixa, use o microfone ou ouça a demo.</p>
+    <div class="d-flex f-gap-10 f-justify-center f-wrap">
+      <button class="btn btn-primary" data-action="file">▶ Carregar áudio</button>
+      <button class="btn btn-ghost" data-action="mic">🎤 Microfone</button>
+      <button class="btn btn-ghost" data-action="demo">✦ Demo</button>
+    </div>
+    <p class="fs-3 opacity-5 m-20-t mono">Arraste um arquivo para qualquer lugar da tela</p>
+  </div>
+
+  <!-- Transport bar -->
+  <footer id="transport" class="transport ps-fixed bottom-0 left-0 right-0 p-15-all" hidden>
+    <div class="d-flex f-items-center f-gap-15 f-wrap">
+
+      <div class="d-flex f-items-center f-gap-10 f-grow-1 xs-w-100">
+        <button id="playBtn" class="icon-btn" aria-label="Play/Pause" title="Espaço">▶</button>
+        <div class="track-info f-grow-1">
+          <div class="track-title fs-5 fw-500 truncate" id="trackTitle">—</div>
+          <div class="track-meta fs-2 opacity-6 mono" id="trackMeta">0:00 / 0:00</div>
+        </div>
+      </div>
+
+      <div class="progress f-grow-1 xs-w-100" id="progress">
+        <div class="progress-fill" id="progressFill"></div>
+        <div class="progress-thumb" id="progressThumb"></div>
+      </div>
+
+      <div class="modes d-flex f-gap-5" role="tablist" aria-label="Visualization mode">
+        <button class="mode-btn active" data-mode="spectrum" title="1">Spectrum</button>
+        <button class="mode-btn" data-mode="orb" title="2">Orb</button>
+        <button class="mode-btn" data-mode="particles" title="3">Particles</button>
+        <button class="mode-btn" data-mode="wave" title="4">Wave</button>
+      </div>
+
+      <div class="sources d-flex f-gap-5">
+        <button class="icon-btn" data-action="file" aria-label="Carregar arquivo" title="Carregar">↥</button>
+        <button class="icon-btn" data-action="mic" aria-label="Microfone" title="Mic">🎤</button>
+      </div>
+    </div>
+  </footer>
+
+  <input type="file" id="fileInput" accept="audio/*" hidden />
+  <audio id="player" crossorigin="anonymous"></audio>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
